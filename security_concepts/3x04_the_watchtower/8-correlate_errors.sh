@@ -1,2 +1,2 @@
 #!/bin/bash
-awk '$9 ~ /^4/ {print $1}' "$1" | sort | uniq -c | awk '$1 > 5 {print "ALERT: IP " $2 " is scanning us!"}'
+grep -E '" (404|403|4[0-9][0-9]) ' "$1" | awk '{print $1}' | sort | uniq -c | awk '$1 > 5 {print "ALERT: IP " $2 " is scanning us!"}'
