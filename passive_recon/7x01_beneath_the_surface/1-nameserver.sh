@@ -1,2 +1,2 @@
 #!/bin/bash
-dig +short SOA astralis-cloud.example | awk '{print $1}'
+nslookup -type=soa astralis-cloud.example | awk '/origin =/ {print $3}'
