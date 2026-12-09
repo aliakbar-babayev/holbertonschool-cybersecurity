@@ -1,2 +1,2 @@
 #!/bin/bash
-nslookup -type=soa astralis-cloud.example | awk '/origin =/ {print $3}'
+nslookup -type=ns astralis-cloud.example | awk '/origin =/ {print $3}'
