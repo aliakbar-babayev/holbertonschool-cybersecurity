@@ -2,6 +2,17 @@
 import argparse
 import sys
 
+def clean_data(lines:list) -> list:
+    cleaned = []
+
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith("#"):
+            continue
+        cleaned.append(line)
+    return cleaned
 
 def read_file(filename:str) -> list:
     try:
@@ -27,8 +38,9 @@ def main():
     print("BreachCheck v1.0 startup...")
 
     lines = read_file(args.file)
+    lines = clean_data(lines)
     if args.verbose:
-        print(f"Read {len(lines)} lines from {args.file}")
+        print(f"{len(lines)} usable lines after cleaning")
 
 
 if __name__ == "__main__":
