@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 import argparse
 import sys
+import re
+
+def validate_line(line:str) -> bool:
+    LINE_PATTERN = re.compile(r"^[^@\s:]+@[^@\s:]+\.[^@\s:]+:\S+$")
+    return LINE_PATTERN.match(line) is not None
 
 def clean_data(lines:list) -> list:
     cleaned = []
@@ -39,6 +44,7 @@ def main():
 
     lines = read_file(args.file)
     lines = clean_data(lines)
+    lines = [line for line in lines if validate_line(line)]
     if args.verbose:
         print(f"{len(lines)} usable lines after cleaning")
 
