@@ -22,22 +22,25 @@ def check_policy(password:str) -> str:
         return "WEAK"
     return "COMPLIANT"
 
-def setup_logging() -> logging.logging:
-    logging = logging.getlogging("breach_check")
-    logging.setLevel(logging.DEBUG)
+def setup_logging() -> logging.Logger:
+    logger = logging.getLogger("breach_check")
+    logger.setLevel(logging.DEBUG)
     formatter = logging.Formatter(LOG_FORMAT)
 
     console = logging.StreamHandler()
     console.setLevel(logging.INFO)
     console.setFormatter(formatter)
 
-    file_handler = logging.FileHandler("breach_check.log")
+    file_handler = logging.FileHandler("breach_check.log", delay=True)
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(formatter)
 
-    logging.addHandler(console)
-    logging.addHandler(file_handler)
-    return logging
+    logger.addHandler(console)
+    logger.addHandler(file_handler)
+    return logger
+
+
+logger = setup_logging()
 
 
 logging = setup_logging()
