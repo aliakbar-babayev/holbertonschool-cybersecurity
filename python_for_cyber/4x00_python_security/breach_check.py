@@ -8,9 +8,9 @@ LOG_FORMAT = "%(asctime)s - %(levelname)s - %(message)s"
 LINE_PATTERN = re.compile(r"^[^@\s:]+@[^@\s:]+\.[^@\s:]+:\S+$")
 
 
-def setup_logging() -> logging.Logger:
-    logger = logging.getLogger("breach_check")
-    logger.setLevel(logging.DEBUG)
+def setup_logging() -> logging.logging:
+    logging = logging.getlogging("breach_check")
+    logging.setLevel(logging.DEBUG)
     formatter = logging.Formatter(LOG_FORMAT)
 
     console = logging.StreamHandler()
@@ -21,12 +21,12 @@ def setup_logging() -> logging.Logger:
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(formatter)
 
-    logger.addHandler(console)
-    logger.addHandler(file_handler)
-    return logger
+    logging.addHandler(console)
+    logging.addHandler(file_handler)
+    return logging
 
 
-logger = setup_logging()
+logging = setup_logging()
 
 
 def validate_line(line: str) -> bool:
@@ -50,10 +50,10 @@ def read_file(filename: str) -> list:
         with open(filename, "r") as file:
             return file.read().splitlines()
     except FileNotFoundError:
-        logger.error("File not found: %s", filename)
+        logging.error("File not found: %s", filename)
         sys.exit(1)
     except PermissionError:
-        logger.error("Permission denied: %s", filename)
+        logging.error("Permission denied: %s", filename)
         sys.exit(1)
 
 
@@ -75,19 +75,19 @@ def main():
     )
     args = parser.parse_args()
 
-    logger.info("BreachCheck v1.0 startup...")
-    logger.info("Processing file...")
+    logging.info("BreachCheck v1.0 startup...")
+    logging.info("Processing file...")
 
     lines = clean_data(read_file(args.file))
 
     valid = []
     for number, line in enumerate(lines, start=1):
-        logger.debug("Starting regex check on line %d...", number)
+        logging.debug("Starting regex check on line %d...", number)
         if validate_line(line):
             valid.append(line)
 
     if args.verbose:
-        logger.info("%d valid lines found", len(valid))
+        logging.info("%d valid lines found", len(valid))
 
 
 if __name__ == "__main__":
