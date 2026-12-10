@@ -4,9 +4,23 @@ import logging
 import re
 import sys
 
+COMMON_PASSWORDS = {
+    "password", "123456", "12345678", "qwerty", "abc123",
+    "111111", "letmein", "admin", "welcome", "iloveyou",
+}
+
 LOG_FORMAT = "%(asctime)s - %(levelname)s - %(message)s"
 LINE_PATTERN = re.compile(r"^[^@\s:]+@[^@\s:]+\.[^@\s:]+:\S+$")
 
+
+def check_policy(password:str) -> str:
+    if len(password) < 8:
+        return "WEAK"
+    if password.isalpha():
+        return "WEAK"
+    if password in COMMON_PASSWORDS:
+        return "WEAK"
+    return "COMPLIANT"
 
 def setup_logging() -> logging.logging:
     logging = logging.getlogging("breach_check")
@@ -85,6 +99,11 @@ def main():
         logging.debug("Starting regex check on line %d...", number)
         if validate_line(line):
             valid.append(line)
+
+    for line in valid:
+        email,password = line.split(":",1)
+        status = check_policy(password)
+        logging.debug("%s => %s",email,status)
 
     if args.verbose:
         logging.info("%d valid lines found", len(valid))
